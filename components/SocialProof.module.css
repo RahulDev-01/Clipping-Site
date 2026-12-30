@@ -1,0 +1,147 @@
+.socialProofSection {
+  padding: 80px 0;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.testimonialHeader {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.sectionHeader {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.sectionSubtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.testimonialCard {
+  padding: 28px;
+  transition: all 0.3s ease;
+}
+
+.testimonialCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.25);
+  box-shadow: 0 10px 30px rgba(126, 34, 206, 0.08);
+}
+
+.authorRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.avatarBubble {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.authorName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.authorRole {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.testimonialText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* FAQ Block Styling */
+.faqBlock {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.faqHeader {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faqItem {
+  cursor: pointer;
+  padding: 0; /* padding is handled by the question row and transition drawer */
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.faqItem:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.activeFaq {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 4px 20px rgba(126, 34, 206, 0.1);
+}
+
+.faqQuestionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+.faqQuestion {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.faqToggleIcon {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .testimonialsGrid {
+    grid-template-columns: 1fr;
+  }
+}

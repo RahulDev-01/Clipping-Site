@@ -1,0 +1,407 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(4, 3, 8, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.consoleCard {
+  width: 100%;
+  max-width: 950px;
+  height: 600px;
+  background: #0b0918;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.consoleHeader {
+  background: #07050f;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerDotGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.dotRed, .dotYellow, .dotGreen {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dotRed { background: #ef4444; }
+.dotYellow { background: #f59e0b; }
+.dotGreen { background: #10b981; }
+
+.headerTitle {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.btnClose {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.btnClose:hover {
+  color: #fff;
+}
+
+.consoleBody {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+}
+
+/* Terminal logs view */
+.terminal {
+  flex: 1;
+  background: #05040a;
+  padding: 24px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: #34d399;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.terminalHeading {
+  color: #c084fc;
+  font-weight: bold;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(255,255,255,0.05);
+  padding-bottom: 8px;
+}
+
+.logList {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+.logLine {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.logLineNumber {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.logLineContent {
+  color: #10b981;
+}
+
+.cursorLine {
+  display: flex;
+  gap: 12px;
+}
+
+.cursor {
+  color: #34d399;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.terminalStatus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 16px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(168, 85, 247, 0.3);
+  border-top-color: #a855f7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Results layout styling */
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.clipsListCol {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionHeading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.sectionSub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.clipsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.clipCard {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clipCard:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.activeClipCard {
+  background: rgba(126, 34, 206, 0.08);
+  border-color: rgba(168, 85, 247, 0.6);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+}
+
+.clipCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.clipTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.viralityBadge {
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.clipMetadata {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.detailsBox {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: auto;
+}
+
+.detailsHeading {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c084fc;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detailsText {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Preview Column styling */
+.previewCol {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.playerContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.verticalPhoneFrame {
+  width: 180px;
+  height: 320px;
+  background: #000;
+  border-radius: 28px;
+  padding: 8px;
+  border: 4px solid #1e1b4b;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  overflow: hidden;
+  position: relative;
+}
+
+.phoneVisualScreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.phoneSpeakerIcon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.phoneContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.avatarSymbol {
+  font-size: 38px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.subtitlesOverlay {
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  padding: 0 12px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.progressBar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  position: absolute;
+  bottom: 0;
+}
+
+.progressFill {
+  width: 60%;
+  height: 100%;
+  animation: progressFillAnim 4s infinite linear;
+}
+
+@keyframes progressFillAnim {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.actionButtonGroup {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.actionButtonGroup button {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .resultsGrid {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .consoleCard {
+    height: 90vh;
+  }
+  .clipsListCol {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+.errorLine {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.errorContent {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.statusErrorText {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.realVideoPlayer {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #000;
+}
